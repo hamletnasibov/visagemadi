@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>visagemadi — визажист и стилист</title>
+  <meta name="description" content="visagemadi — макияж и укладки: вечерний, свадебный, дневной образ. Онлайн-запись за минуту." />
+  <meta property="og:title" content="visagemadi — визажист и стилист" />
+  <meta property="og:description" content="Макияж и укладки. Запишитесь онлайн за минуту." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23c98b7b'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'>v</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Навигация ===== -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo">visage<em>madi</em></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#booking" class="btn btn-small">Записаться</a>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+  </header>
+
+  <!-- ===== Первый экран ===== -->
+  <section class="hero" id="top">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow reveal">визажист · стилист</p>
+      <h1 class="hero-title" aria-label="visagemadi">
+        <span class="split">visage</span><em class="split">madi</em>
+      </h1>
+      <p class="hero-sub reveal">Макияж и укладки, в которых вы — это вы,<br />только в самый красивый свой день.</p>
+      <div class="hero-cta reveal">
+        <a href="#booking" class="btn">Записаться онлайн</a>
+        <a href="#works" class="btn btn-ghost">Смотреть работы</a>
+      </div>
+    </div>
+
+    <a href="#services" class="scroll-hint" aria-label="Листать вниз"><span></span></a>
+  </section>
+
+  <!-- ===== Бегущая строка ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>свадебный макияж</span><i>✦</i><span>вечерний образ</span><i>✦</i><span>укладки и прически</span><i>✦</i><span>дневной nude</span><i>✦</i><span>фотосессии</span><i>✦</i><span>обучение «сам себе визажист»</span><i>✦</i>
+      <span>свадебный макияж</span><i>✦</i><span>вечерний образ</span><i>✦</i><span>укладки и прически</span><i>✦</i><span>дневной nude</span><i>✦</i><span>фотосессии</span><i>✦</i><span>обучение «сам себе визажист»</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ===== Услуги ===== -->
+  <section class="section" id="services">
+    <div class="section-head reveal">
+      <p class="eyebrow">услуги и цены</p>
+      <h2>Что я делаю</h2>
+    </div>
+
+    <div class="cards" id="serviceCards"><!-- заполняется из script.js --></div>
+    <p class="note reveal">Выезд на дом или в отель — по договорённости. Цены указаны «от» и зависят от сложности образа.</p>
+  </section>
+
+  <!-- ===== Работы ===== -->
+  <section class="section section-tint" id="works">
+    <div class="section-head reveal">
+      <p class="eyebrow">портфолио</p>
+      <h2>Работы</h2>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="chip active" data-filter="all">Все</button>
+      <button class="chip" data-filter="wedding">Свадебные</button>
+      <button class="chip" data-filter="evening">Вечерние</button>
+      <button class="chip" data-filter="day">Дневные</button>
+      <button class="chip" data-filter="hair">Укладки</button>
+    </div>
+
+    <!-- Чтобы поставить свои фото: положите файл в папку images/ и
+         замените <div class="ph ..."> на <img src="images/имя.jpg" alt="..."> -->
+    <div class="gallery" id="gallery">
+      <figure class="g-item tall reveal" data-cat="wedding"><div class="ph ph1"></div><figcaption>Свадебный · нежный нюд</figcaption></figure>
+      <figure class="g-item reveal" data-cat="evening"><div class="ph ph2"></div><figcaption>Вечерний · smoky</figcaption></figure>
+      <figure class="g-item reveal" data-cat="hair"><div class="ph ph3"></div><figcaption>Голливудская волна</figcaption></figure>
+      <figure class="g-item reveal" data-cat="day"><div class="ph ph4"></div><figcaption>Дневной · сияющая кожа</figcaption></figure>
+      <figure class="g-item tall reveal" data-cat="evening"><div class="ph ph5"></div><figcaption>Вечерний · стрелки</figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding"><div class="ph ph6"></div><figcaption>Свадебный · пучок</figcaption></figure>
+      <figure class="g-item reveal" data-cat="hair"><div class="ph ph7"></div><figcaption>Собранная укладка</figcaption></figure>
+      <figure class="g-item reveal" data-cat="day"><div class="ph ph8"></div><figcaption>Лёгкий образ для фото</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== Обо мне ===== -->
+  <section class="section about" id="about">
+    <div class="about-photo reveal">
+      <div class="ph ph-portrait"></div>
+      <div class="badge"><strong>5+</strong><span>лет<br />опыта</span></div>
+    </div>
+    <div class="about-text reveal">
+      <p class="eyebrow">обо мне</p>
+      <h2>Привет, я Мади</h2>
+      <p>Я визажист и стилист. Люблю естественную красоту: подчёркиваю черты, а не прячу их. Макияж держится весь день и красиво выглядит и вживую, и на фото.</p>
+      <ul class="ticks">
+        <li>Профессиональная косметика, стерильные кисти</li>
+        <li>Подбираю образ под платье, свет и событие</li>
+        <li>Пробный макияж перед свадьбой</li>
+        <li>Выезд к вам — дома, в отеле, на площадке</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Как проходит запись ===== -->
+  <section class="section section-tint">
+    <div class="section-head reveal">
+      <p class="eyebrow">просто и быстро</p>
+      <h2>Как записаться</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span>01</span><h3>Выберите услугу</h3><p>Дату и удобное время — в форме ниже.</p></li>
+      <li class="reveal"><span>02</span><h3>Отправьте заявку</h3><p>Она откроется готовым сообщением в WhatsApp или Telegram.</p></li>
+      <li class="reveal"><span>03</span><h3>Я подтвержу</h3><p>Отвечу в течение пары часов и уточню детали образа.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== Форма записи ===== -->
+  <section class="section booking" id="booking">
+    <div class="booking-card reveal">
+      <div class="section-head left">
+        <p class="eyebrow">онлайн-запись</p>
+        <h2>Записаться</h2>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <div class="field">
+          <label for="service">Услуга</label>
+          <select id="service" name="service" required></select>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="date">Дата</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <div class="field">
+            <label>Время</label>
+            <div class="slots" id="slots"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+ код страны и номер" required autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="comment">Пожелания <small>(необязательно)</small></label>
+          <textarea id="comment" name="comment" rows="3" placeholder="Событие, образ, нужен ли выезд…"></textarea>
+        </div>
+
+        <div class="summary" id="summary"></div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <div class="send">
+          <button type="submit" class="btn" data-via="whatsapp">Отправить в WhatsApp</button>
+          <button type="submit" class="btn btn-ghost" data-via="telegram">Отправить в Telegram</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="section-head reveal">
+      <p class="eyebrow">частые вопросы</p>
+      <h2>Вопросы</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Сколько длится макияж?</summary><p>Дневной — около часа, вечерний и свадебный — 1,5–2 часа. Макияж с укладкой — до 3 часов.</p></details>
+      <details class="reveal"><summary>Нужна ли предоплата?</summary><p>Для свадеб и раннего выезда — да, небольшая предоплата фиксирует дату. Для остальных услуг — нет.</p></details>
+      <details class="reveal"><summary>Как подготовиться?</summary><p>Приходите с чистой увлажнённой кожей и чистыми сухими волосами. Возьмите фото образов, которые вам нравятся.</p></details>
+      <details class="reveal"><summary>Можно перенести запись?</summary><p>Конечно — просто напишите мне не позднее чем за сутки.</p></details>
+    </div>
+  </section>
+
+  <!-- ===== Контакты ===== -->
+  <footer class="footer" id="contacts">
+    <div class="footer-big reveal">visage<em>madi</em></div>
+    <div class="footer-links reveal">
+      <a id="linkInstagram" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a id="linkWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="linkTelegram" href="#" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <p class="footer-small">© <span id="year"></span> visagemadi · визажист и стилист</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
