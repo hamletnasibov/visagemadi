@@ -227,3 +227,112 @@ const barIO = new IntersectionObserver((entries) => {
   bar.classList.toggle("show", !vis.get(heroEl) && !vis.get(bookingEl) && !vis.get(footerEl));
 }, { threshold: 0.15 });
 [heroEl, bookingEl, footerEl].forEach((el) => barIO.observe(el));
+
+/* ---------- Живой фон: мерцающая пудра ---------- */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = $(".hero");
+  const canvas = $("#sparkles");
+  const ctx = canvas.getContext("2d");
+  const blobs = $("#blobs");
+  const COLORS = ["#d9a46f", "#e8c39e", "#c98b7b", "#f3d6ca", "#ffffff", "#b8865b"];
+  const mobile = matchMedia("(max-width: 760px)").matches;
+  let W = 0, H = 0, dpr = 1, parts = [], running = true;
+  const pointer = { x: -9999, y: -9999, active: false };
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const make = (x, y, burst = false) => ({
+    x: x ?? rand(0, W), y: y ?? rand(0, H),
+    r: burst ? rand(1, 3) : rand(.6, 2.4),
+    vx: burst ? rand(-3, 3) : rand(-.15, .15),
+    vy: burst ? rand(-3.5, 1) : rand(-.45, -.1),
+    c: COLORS[(Math.random() * COLORS.length) | 0],
+    tw: rand(0, Math.PI * 2), tws: rand(.02, .06),
+    star: Math.random() < .18,
+    life: burst ? rand(60, 110) : Infinity,
+  });
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round((W * H) / (mobile ? 9000 : 12000));
+    parts = Array.from({ length: Math.min(n, mobile ? 70 : 140) }, () => make());
+  }
+
+  function drawStar(p, a) {
+    const s = p.r * 3.2;
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = p.c; ctx.lineWidth = .8;
+    ctx.beginPath();
+    ctx.moveTo(p.x - s, p.y); ctx.lineTo(p.x + s, p.y);
+    ctx.moveTo(p.x, p.y - s); ctx.lineTo(p.x, p.y + s);
+    ctx.stroke();
+  }
+
+  function frame() {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      // отталкивание от курсора / пальца
+      if (pointer.active) {
+        const dx = p.x - pointer.x, dy = p.y - pointer.y, d2 = dx * dx + dy * dy;
+        if (d2 < 14000) {
+          const f = (1 - d2 / 14000) * .9, d = Math.sqrt(d2) || 1;
+          p.vx += (dx / d) * f; p.vy += (dy / d) * f;
+          p.tw += .3;
+        }
+      }
+      p.x += p.vx; p.y += p.vy;
+      if (p.life === Infinity) {
+        p.vx *= .96; p.vy = p.vy * .96 + (-.25) * .04; // плавно возвращаемся к дрейфу вверх
+        if (p.y < -10) { p.y = H + 10; p.x = rand(0, W); }
+        if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+      } else {
+        p.vy += .06; p.vx *= .98; p.life--;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+      }
+      p.tw += p.tws;
+      let a = .35 + Math.sin(p.tw) * .35 + .3;
+      if (p.life !== Infinity) a *= Math.min(1, p.life / 40);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = p.c;
+      ctx.shadowColor = p.c; ctx.shadowBlur = p.r * 4;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      if (p.star && a > .75) drawStar(p, (a - .75) * 3);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+
+  const local = (e) => {
+    const r = hero.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  hero.addEventListener("pointermove", (e) => {
+    const { x, y } = local(e);
+    pointer.x = x; pointer.y = y; pointer.active = true;
+    // розовые пятна мягко тянутся за курсором
+    const mx = (x / W - .5) * 40, my = (y / H - .5) * 40;
+    blobs.style.transform = `translate(${mx}px, ${my}px)`;
+  });
+  hero.addEventListener("pointerleave", () => { pointer.active = false; blobs.style.transform = ""; });
+  hero.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("a, button")) return;
+    const { x, y } = local(e);
+    for (let i = 0; i < 26; i++) parts.push(make(x, y, true));
+  });
+
+  // не тратим батарею, когда первый экран не виден
+  new IntersectionObserver(([e]) => {
+    const was = running; running = e.isIntersecting;
+    if (running && !was) requestAnimationFrame(frame);
+  }).observe(hero);
+
+  addEventListener("resize", () => { if (hero.clientWidth !== W || Math.abs(hero.clientHeight - H) > 120) resize(); });
+  resize();
+  requestAnimationFrame(frame);
+})();

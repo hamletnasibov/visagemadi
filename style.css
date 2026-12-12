@@ -421,3 +421,27 @@ section { scroll-margin-top: 70px; }
   .toast { bottom: 5.5rem; }
 }
 @media (min-width: 761px) { .swipe-hint { display: none; } }
+
+/* ============ Живой первый экран ============ */
+.hero-title { line-height: 1; margin-bottom: 2.4rem; padding-bottom: .12em; }
+.blobs { position: absolute; inset: 0; z-index: 1; transition: transform 1.2s var(--ease); will-change: transform; }
+.sparkles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.hero { cursor: default; touch-action: pan-y; }
+
+/* мазок помады под «madi» */
+.madi { position: relative; display: inline-block; }
+.swipe {
+  position: absolute; left: -2%; right: -2%; bottom: -.02em; width: 104%; height: .32em;
+  z-index: -1; overflow: visible;
+}
+.swipe path {
+  fill: none; stroke: var(--blush); stroke-width: 16; stroke-linecap: round; opacity: .85;
+  stroke-dasharray: 420; stroke-dashoffset: 420;
+  animation: swipeDraw 1.1s var(--ease) 1.25s forwards;
+}
+@keyframes swipeDraw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe path { stroke-dashoffset: 0; }
+  .sparkles { display: none; }
+}
