@@ -215,3 +215,15 @@ form.addEventListener("submit", async (e) => {
     toast("Текст заявки скопирован — вставьте его в чат Telegram ✨");
   }
 });
+
+/* ---------- Панель записи на телефоне ---------- */
+const bar = $("#mobileBar");
+$("#barWhatsapp").href = `https://wa.me/${CONFIG.whatsapp}`;
+const heroEl = $(".hero"), bookingEl = $("#booking"), footerEl = $("#contacts");
+const vis = new Map();
+const barIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => vis.set(e.target, e.isIntersecting));
+  // прячем панель на первом экране, у формы и в подвале
+  bar.classList.toggle("show", !vis.get(heroEl) && !vis.get(bookingEl) && !vis.get(footerEl));
+}, { threshold: 0.15 });
+[heroEl, bookingEl, footerEl].forEach((el) => barIO.observe(el));
