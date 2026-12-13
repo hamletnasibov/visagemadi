@@ -39,7 +39,6 @@ const CHAT = {
 const CHANNELS = ["whatsapp", "instagram", "telegram"].filter((c) => CHAT[c]);
 const setLink = (el, url) => { if (url) el.href = url; else el.hidden = true; };
 setLink($("#linkInstagram"), CONFIG.instagram && `https://www.instagram.com/${CONFIG.instagram}/`);
-setLink($("#linkDirect"), CHAT.instagram);
 setLink($("#linkWhatsapp"), CHAT.whatsapp);
 setLink($("#linkTelegram"), CHAT.telegram);
 
@@ -49,6 +48,7 @@ const fmtPhone = (n) => n.startsWith("995") && n.length === 12
   : `+${n}`;
 if (CONFIG.whatsapp) $("#linkWhatsapp").textContent = `WhatsApp ${fmtPhone(CONFIG.whatsapp)}`;
 if (CONFIG.telegram) $("#linkTelegram").textContent = `Telegram @${CONFIG.telegram}`;
+if (CONFIG.instagram) $("#linkInstagram").textContent = `Instagram @${CONFIG.instagram}`;
 
 // Шаг «Отправьте заявку» называет мессенджеры, которые есть на сайте
 const NAMES = { whatsapp: "WhatsApp", instagram: "Instagram", telegram: "Telegram" };
@@ -101,14 +101,14 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 $$(".reveal").forEach((el) => io.observe(el));
 
-/* ---------- Фильтр портфолио ---------- */
-$("#filters").addEventListener("click", (e) => {
+/* ---------- Фильтр портфолио (включается, если в HTML есть блок #filters) ---------- */
+if ($("#filters")) $("#filters").addEventListener("click", (e) => {
   const btn = e.target.closest(".chip");
   if (!btn) return;
   $$(".chip").forEach((c) => c.classList.toggle("active", c === btn));
   const f = btn.dataset.filter;
   $$(".g-item").forEach((item) => {
-    const show = f === "all" || item.dataset.cat.split(" ").includes(f);
+    const show = f === "all" || (item.dataset.cat || "").split(" ").includes(f);
     item.classList.toggle("hide", !show);
     if (show) item.classList.add("in");
   });

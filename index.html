@@ -8,7 +8,7 @@
   <meta property="og:title" content="visagemadi — визажист и стилист в Тбилиси" />
   <meta property="og:description" content="Макияж и укладки с выездом по Тбилиси. Запишитесь онлайн за минуту." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://hamletnasibov.github.io/visagemadi/images/og.jpg" />
+  <meta property="og:image" content="https://hamletnasibov.github.io/visagemadi/images/og.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,7 +20,7 @@
     "name": "visagemadi",
     "description": "Визажист и стилист по волосам Мадина: макияж и укладки с выездом по Тбилиси.",
     "url": "https://hamletnasibov.github.io/visagemadi/",
-    "image": "https://hamletnasibov.github.io/visagemadi/images/og.jpg",
+    "image": "https://hamletnasibov.github.io/visagemadi/images/og.jpg?v=2",
     "address": { "@type": "PostalAddress", "addressLocality": "Tbilisi", "addressCountry": "GE" },
     "areaServed": { "@type": "City", "name": "Tbilisi" },
     "founder": { "@type": "Person", "name": "Madina", "jobTitle": "Makeup Artist & Hairstylist" },
@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="video/hero-poster.jpg?v=6" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
 
@@ -129,65 +129,32 @@
       <h2>Работы</h2>
     </div>
 
-    <div class="filters reveal" id="filters">
-      <button class="chip active" data-filter="all">Все</button>
-      <button class="chip" data-filter="evening">Вечерние</button>
-      <button class="chip" data-filter="day">Дневные</button>
-      <button class="chip" data-filter="photo">Фотосессии</button>
-      <button class="chip" data-filter="hair">Укладки</button>
-    </div>
-
-    <!-- Фото из Instagram @visagemadi. Нажатие открывает фото на весь экран -->
+    <!-- Фото из Instagram @visagemadi: каждая модель — один раз. Нажатие открывает фото на весь экран -->
     <div class="gallery" id="gallery">
-      <figure class="g-item reveal" data-cat="evening hair" data-full="images/works/glam-bun-1200.webp">
-        <img src="images/works/glam-bun-600.webp" srcset="images/works/glam-bun-600.webp 600w, images/works/glam-bun-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1600" loading="lazy" decoding="async" alt="Вечерний glam-макияж с сияющей кожей и гладким пучком" />
-        <figcaption>Вечерний glam · гладкий пучок</figcaption>
-      </figure>
-      <figure class="g-item reveal" data-cat="evening" data-full="images/works/red-lips-1200.webp">
-        <img src="images/works/red-lips-600.webp" srcset="images/works/red-lips-600.webp 600w, images/works/red-lips-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1166" loading="lazy" decoding="async" alt="Макияж с красной помадой и мягкими локонами" />
-        <figcaption>Красные губы · новогодний образ</figcaption>
-      </figure>
-      <figure class="g-item reveal" data-cat="photo" data-full="images/works/editorial-portrait-1200.webp">
+      <figure class="g-item feature reveal" data-full="images/works/editorial-portrait-1200.webp">
         <img src="images/works/editorial-portrait-600.webp" srcset="images/works/editorial-portrait-600.webp 600w, images/works/editorial-portrait-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Студийный портрет: дымчатые глаза и гладкая укладка" />
+             sizes="(max-width: 960px) 100vw, 620px" width="1200" height="1500" loading="lazy" decoding="async" alt="Студийный портрет: дымчатые глаза и гладкая укладка" />
         <figcaption>Фотосессия · дымчатый взгляд</figcaption>
       </figure>
-      <figure class="g-item reveal" data-cat="day" data-full="images/works/soft-glam-1200.webp">
-        <img src="images/works/soft-glam-600.webp" srcset="images/works/soft-glam-600.webp 600w, images/works/soft-glam-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Дневной soft glam макияж на длинных волосах" />
-        <figcaption>Дневной · soft glam</figcaption>
-      </figure>
-      <figure class="g-item reveal" data-cat="evening" data-full="images/works/glam-closeup-1200.webp">
-        <img src="images/works/glam-closeup-600.webp" srcset="images/works/glam-closeup-600.webp 600w, images/works/glam-closeup-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1600" loading="lazy" decoding="async" alt="Крупный план: румяна, сияющая кожа и розовые тени" />
-        <figcaption>Glam · румяна и сияние</figcaption>
-      </figure>
-      <figure class="g-item reveal" data-cat="hair day" data-full="images/works/waves-1200.webp">
-        <img src="images/works/waves-600.webp" srcset="images/works/waves-600.webp 600w, images/works/waves-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1166" loading="lazy" decoding="async" alt="Объёмные локоны и нежный макияж" />
-        <figcaption>Укладка · объёмные локоны</figcaption>
-      </figure>
-      <figure class="g-item reveal" data-cat="photo hair" data-full="images/works/editorial-bun-1200.webp">
-        <img src="images/works/editorial-bun-600.webp" srcset="images/works/editorial-bun-600.webp 600w, images/works/editorial-bun-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Студийная съёмка: гладкий пучок и графичные глаза" />
-        <figcaption>Фотосессия · гладкий пучок</figcaption>
-      </figure>
-      <figure class="g-item reveal" data-cat="evening" data-full="images/works/burgundy-smoky-1200.webp">
+      <figure class="g-item reveal" data-full="images/works/burgundy-smoky-1200.webp">
         <img src="images/works/burgundy-smoky-600.webp" srcset="images/works/burgundy-smoky-600.webp 600w, images/works/burgundy-smoky-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Бордовый light smoky и румяна" />
+             sizes="(max-width: 960px) 50vw, 300px" width="1200" height="1500" loading="lazy" decoding="async" alt="Бордовый light smoky и румяна" />
         <figcaption>Burgundy light smoky</figcaption>
       </figure>
-      <figure class="g-item reveal" data-cat="evening" data-full="images/works/glam-dark-1200.webp">
-        <img src="images/works/glam-dark-600.webp" srcset="images/works/glam-dark-600.webp 600w, images/works/glam-dark-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1166" loading="lazy" decoding="async" alt="Glam-макияж с сияющим тоном на тёмных волосах" />
-        <figcaption>Glam · сияющий тон</figcaption>
+      <figure class="g-item reveal" data-full="images/works/red-lips-1200.webp">
+        <img src="images/works/red-lips-600.webp" srcset="images/works/red-lips-600.webp 600w, images/works/red-lips-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 300px" width="1200" height="1500" loading="lazy" decoding="async" alt="Макияж с красной помадой и мягкими локонами" />
+        <figcaption>Красные губы · новогодний образ</figcaption>
       </figure>
-      <figure class="g-item reveal" data-cat="photo hair" data-full="images/works/editorial-profile-1200.webp">
-        <img src="images/works/editorial-profile-600.webp" srcset="images/works/editorial-profile-600.webp 600w, images/works/editorial-profile-1200.webp 1200w"
-             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Студийная съёмка в профиль: собранный пучок" />
-        <figcaption>Фотосессия · пучок в профиль</figcaption>
+      <figure class="g-item reveal" data-full="images/works/soft-glam-1200.webp">
+        <img src="images/works/soft-glam-600.webp" srcset="images/works/soft-glam-600.webp 600w, images/works/soft-glam-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 300px" width="1200" height="1500" loading="lazy" decoding="async" alt="Дневной soft glam макияж на длинных волосах" />
+        <figcaption>Дневной · soft glam</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-full="images/works/nude-glam-1200.webp">
+        <img src="images/works/nude-glam-600.webp" srcset="images/works/nude-glam-600.webp 600w, images/works/nude-glam-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 300px" width="1200" height="1500" loading="lazy" decoding="async" alt="Нюдовый макияж с сияющей кожей и гладкой укладкой" />
+        <figcaption>Нюдовый glam · сияющая кожа</figcaption>
       </figure>
     </div>
     <p class="gallery-more reveal"><a class="btn btn-ghost" id="moreWorks" href="https://www.instagram.com/visagemadi/" target="_blank" rel="noopener">Больше работ в Instagram</a></p>
@@ -196,18 +163,15 @@
   <!-- ===== Обо мне ===== -->
   <section class="section about" id="about">
     <div class="about-photo reveal">
-      <img class="about-img" src="images/about/at-work-600.webp"
-           srcset="images/about/at-work-600.webp 600w, images/about/at-work-1100.webp 1100w"
-           sizes="(max-width: 960px) 90vw, 480px" width="1100" height="1375" loading="lazy" decoding="async"
-           alt="Процесс макияжа: румяна наносятся кистью" />
+      <img class="about-img" src="images/about/madina-600.webp"
+           srcset="images/about/madina-600.webp 600w, images/about/madina-800.webp 800w"
+           sizes="(max-width: 960px) 90vw, 480px" width="800" height="1000" loading="lazy" decoding="async"
+           alt="Мадина — визажист и стилист по волосам" />
       <a class="badge" id="badgeInsta" href="https://www.instagram.com/visagemadi/" target="_blank" rel="noopener"><strong>2K</strong><span>подписчиков<br />в Instagram</span></a>
     </div>
     <div class="about-text reveal">
       <p class="eyebrow">обо мне</p>
-      <div class="hello">
-        <img class="avatar" src="images/about/madina.webp" width="150" height="150" alt="Мадина — визажист и стилист" />
-        <h2>Привет, я Мадина</h2>
-      </div>
+      <h2>Привет, я Мадина</h2>
       <p>Я визажист и стилист по волосам в Тбилиси. Люблю естественную красоту: подчёркиваю черты, а не прячу их. Макияж держится весь день и красиво выглядит и вживую, и на фото.</p>
       <ul class="ticks">
         <li>Профессиональная косметика, стерильные кисти</li>
@@ -320,9 +284,8 @@
   <footer class="footer" id="contacts">
     <div class="footer-big reveal">visage<em>madi</em></div>
     <div class="footer-links reveal">
-      <a id="linkInstagram" href="#" target="_blank" rel="noopener">Instagram</a>
-      <a id="linkDirect" href="#" target="_blank" rel="noopener">Написать в Direct</a>
       <a id="linkWhatsapp" href="https://wa.me/995591248844" target="_blank" rel="noopener">WhatsApp +995 591 24 88 44</a>
+      <a id="linkInstagram" href="https://www.instagram.com/visagemadi/" target="_blank" rel="noopener">Instagram @visagemadi</a>
       <a id="linkTelegram" href="https://t.me/iasribi" target="_blank" rel="noopener">Telegram @iasribi</a>
     </div>
     <p class="footer-place reveal">📍 Тбилиси, Грузия · выезд к клиенту</p>
@@ -346,6 +309,6 @@
     <a href="#" class="btn btn-icon" id="barChat" target="_blank" rel="noopener" aria-label="Написать мне"></a>
   </div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
