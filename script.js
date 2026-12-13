@@ -343,6 +343,14 @@ const barIO = new IntersectionObserver((entries) => {
   if (!v) return;
   // некоторые браузеры (iPhone, Samsung, встроенные в Telegram/Instagram)
   // запускают видео сами, только если «без звука» выставлено и из кода
+  // выбираем файл: чёткий 1080p для телефонов (видео на весь экран) и экранов
+  // высокой чёткости, лёгкий 720p — для медленного интернета и режима экономии
+  const net = navigator.connection || {};
+  const slow = net.saveData || /(^|-)2g|3g/.test(net.effectiveType || "");
+  const phone = matchMedia("(max-width: 760px)").matches;
+  const hiDpi = (window.devicePixelRatio || 1) >= 1.5;
+  v.src = slow ? "video/hero-720.mp4?v=4" : (phone || hiDpi) ? "video/hero-1080.mp4?v=4" : "video/hero-720.mp4?v=4";
+
   v.muted = true; v.defaultMuted = true; v.playsInline = true;
   v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
 
