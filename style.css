@@ -535,3 +535,14 @@ section { scroll-margin-top: 70px; }
     background: linear-gradient(180deg, rgba(43,34,32,.45) 0%, rgba(43,34,32,0) 22%, rgba(43,34,32,0) 48%, rgba(43,34,32,.6) 66%, rgba(43,34,32,.9) 100%);
   }
 }
+
+/* ============ Мессенджеры ============ */
+[hidden] { display: none !important; }
+.send-hint { font-size: .85rem; color: var(--muted); margin-top: -.4rem; }
+.send-hint:empty { display: none; }
+.mobile-bar .btn-icon.instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  border-color: transparent;
+}
+.mobile-bar .btn-icon.telegram { background: #2aabee; border-color: #2aabee; }
+.footer-place { font-size: .95rem; opacity: .8; margin: -1.5rem 0 2.2rem; }

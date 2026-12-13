@@ -2,10 +2,12 @@
    НАСТРОЙКИ — поменяйте здесь свои данные
    ===================================================== */
 const CONFIG = {
-  whatsapp: "70000000000",        // номер в международном формате, только цифры, без +
-  telegram: "visagemadi",         // username в Telegram без @
-  instagram: "visagemadi",        // username в Instagram без @
-  currency: "₸",
+  // Пустая строка "" — кнопка этого мессенджера на сайте не показывается
+  instagram: "visagemadi",        // username в Instagram без @ — запись через Direct
+  whatsapp: "",                   // номер только цифрами, без +, например "995555123456"
+  telegram: "",                   // username в Telegram без @
+  phoneCode: "+995",              // код страны, подставляется в поле «Телефон»
+  currency: "₾",
   // Время, которое можно выбрать в форме
   slots: ["07:00", "08:30", "10:00", "11:30", "13:00", "14:30", "16:00", "17:30", "19:00"],
   // Сколько дней вперёд можно записаться
@@ -13,12 +15,12 @@ const CONFIG = {
 };
 
 const SERVICES = [
-  { id: "day",     name: "Дневной макияж",     desc: "Свежая сияющая кожа, лёгкие акценты. Для работы, встреч, фото.", price: 15000, time: "~1 ч" },
-  { id: "evening", name: "Вечерний макияж",    desc: "Выразительные глаза или губы, стойкость на всю ночь.",           price: 20000, time: "~1,5 ч" },
-  { id: "wedding", name: "Свадебный образ",    desc: "Макияж + укладка, пробный образ заранее, выезд в день свадьбы.", price: 35000, time: "~3 ч" },
-  { id: "hair",    name: "Укладка / прическа", desc: "Волны, пучки, собранные и голливудские укладки.",                price: 15000, time: "~1 ч" },
-  { id: "combo",   name: "Макияж + укладка",   desc: "Полный образ на любое событие — экономнее, чем по отдельности.", price: 30000, time: "~2,5 ч" },
-  { id: "lesson",  name: "Урок «сам себе визажист»", desc: "Разберём вашу косметичку и научимся делать макияж самой.", price: 40000, time: "~3 ч" },
+  { id: "day",     name: "Дневной макияж",     desc: "Свежая сияющая кожа, лёгкие акценты. Для работы, встреч, фото.", price: 100, time: "~1 ч" },
+  { id: "evening", name: "Вечерний макияж",    desc: "Выразительные глаза или губы, стойкость на всю ночь.",           price: 150, time: "~1,5 ч" },
+  { id: "wedding", name: "Свадебный образ",    desc: "Макияж + укладка, пробный образ заранее, выезд в день свадьбы.", price: 400, time: "~3 ч" },
+  { id: "hair",    name: "Укладка / прическа", desc: "Волны, пучки, собранные и голливудские укладки.",                price: 100, time: "~1 ч" },
+  { id: "combo",   name: "Макияж + укладка",   desc: "Полный образ на любое событие — экономнее, чем по отдельности.", price: 220, time: "~2,5 ч" },
+  { id: "lesson",  name: "Урок «сам себе визажист»", desc: "Разберём вашу косметичку и научимся делать макияж самой.", price: 250, time: "~3 ч" },
 ];
 
 /* ===================================================== */
@@ -27,10 +29,19 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const fmtPrice = (n) => "от " + n.toLocaleString("ru-RU") + " " + CONFIG.currency;
 
-/* ---------- Ссылки ---------- */
-$("#linkWhatsapp").href = `https://wa.me/${CONFIG.whatsapp}`;
-$("#linkTelegram").href = `https://t.me/${CONFIG.telegram}`;
-$("#linkInstagram").href = `https://instagram.com/${CONFIG.instagram}`;
+/* ---------- Ссылки на мессенджеры ---------- */
+const CHAT = {
+  instagram: CONFIG.instagram ? `https://ig.me/m/${CONFIG.instagram}` : "", // сразу открывает Direct
+  whatsapp: CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}` : "",
+  telegram: CONFIG.telegram ? `https://t.me/${CONFIG.telegram}` : "",
+};
+// порядок: WhatsApp удобнее всего (текст подставляется сам), затем Instagram, Telegram
+const CHANNELS = ["whatsapp", "instagram", "telegram"].filter((c) => CHAT[c]);
+const setLink = (el, url) => { if (url) el.href = url; else el.hidden = true; };
+setLink($("#linkInstagram"), CONFIG.instagram && `https://www.instagram.com/${CONFIG.instagram}/`);
+setLink($("#linkDirect"), CHAT.instagram);
+setLink($("#linkWhatsapp"), CHAT.whatsapp);
+setLink($("#linkTelegram"), CHAT.telegram);
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- Анимация заголовка по буквам ---------- */
@@ -170,7 +181,10 @@ function validate() {
   if (!dateInput.value || dateInput.value < dateInput.min || dateInput.value > dateInput.max) mark(dateInput);
   if (!chosenTime) mark(slotsBox);
   if ($("#name").value.trim().length < 2) mark($("#name"));
-  if ($("#phone").value.replace(/\D/g, "").length < 7) mark($("#phone"));
+  const digits = $("#phone").value.replace(/\D/g, "");
+  const code = CONFIG.phoneCode.replace(/\D/g, "");
+  const tooShort = digits.length < 7 || (code === "995" && digits.startsWith("995") && digits.length !== 12);
+  if (tooShort) mark($("#phone"));
   errorBox.textContent = ok ? "" : "Пожалуйста, заполните отмеченные поля.";
   return ok;
 }
@@ -190,35 +204,115 @@ function buildMessage() {
   return lines.join("\n");
 }
 
-function toast(text) {
+function toast(text, ms = 4200) {
   const t = document.createElement("div");
   t.className = "toast";
   t.textContent = text;
   document.body.appendChild(t);
   requestAnimationFrame(() => t.classList.add("show"));
-  setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 500); }, 4200);
+  setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 500); }, ms);
 }
 
-form.addEventListener("submit", async (e) => {
+// Кнопки отправки: показываем только настроенные мессенджеры, первая — главная
+const sendBox = $("#sendButtons");
+$$("[data-via]", sendBox).forEach((b) => { if (!CHAT[b.dataset.via]) b.remove(); });
+CHANNELS.forEach((c, i) => {
+  const b = $(`[data-via="${c}"]`, sendBox);
+  b.classList.toggle("btn-ghost", i > 0);
+  sendBox.appendChild(b);
+});
+if (CHAT.instagram || CHAT.telegram) {
+  $("#sendHint").textContent = CHAT.whatsapp
+    ? "В WhatsApp текст заявки подставится сам. В Instagram и Telegram он копируется — просто вставьте его в чат."
+    : "Текст заявки скопируется сам — в открывшемся чате просто вставьте его и отправьте.";
+}
+
+// Копируем текст сразу, в момент нажатия — так работает и на iPhone
+function copyText(text) {
+  let ok = false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none;";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy");
+    ta.remove();
+  } catch (_) { /* старый способ не сработал */ }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).catch(() => {});
+    ok = true;
+  }
+  return ok;
+}
+
+// На телефоне открываем чат в этой же вкладке — так сразу запускается приложение
+const isTouch = matchMedia("(pointer: coarse)").matches;
+function openChat(url) {
+  if (isTouch) { location.href = url; return; }
+  const w = window.open(url, "_blank");
+  if (w) { try { w.opener = null; } catch (_) { /* другой сайт */ } } else { location.href = url; }
+}
+
+let lastVia = "";
+sendBox.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-via]");
+  if (b) lastVia = b.dataset.via;
+});
+
+form.addEventListener("submit", (e) => {
   e.preventDefault();
   if (!validate()) return;
-  const via = e.submitter?.dataset.via || "whatsapp";
+  const via = e.submitter?.dataset.via || lastVia || CHANNELS[0];
+  lastVia = "";
+  if (!via) return;
   const msg = buildMessage();
 
   if (via === "whatsapp") {
-    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     toast("Открываем WhatsApp — осталось нажать «Отправить» ✨");
+    openChat(`${CHAT.whatsapp}?text=${encodeURIComponent(msg)}`);
   } else {
-    // Telegram не умеет подставлять текст в личный чат, поэтому копируем его
-    try { await navigator.clipboard.writeText(msg); } catch (_) { /* без буфера обмена */ }
-    window.open(`https://t.me/${CONFIG.telegram}`, "_blank");
-    toast("Текст заявки скопирован — вставьте его в чат Telegram ✨");
+    // Instagram и Telegram не умеют подставлять текст в личный чат — копируем его
+    const copied = copyText(msg);
+    const app = via === "instagram" ? "Direct" : "Telegram";
+    toast(copied
+      ? `Текст заявки скопирован — вставьте его в ${app} и отправьте ✨`
+      : `Откроем ${app} — напишите, какую услугу и время вы выбрали ✨`, 7000);
+    openChat(CHAT[via]);
   }
+});
+
+/* ---------- Поле телефона: код страны подставляется сам ---------- */
+const phone = $("#phone");
+phone.addEventListener("focus", () => {
+  if (!phone.value.trim()) {
+    phone.value = CONFIG.phoneCode + " ";
+    requestAnimationFrame(() => phone.setSelectionRange(phone.value.length, phone.value.length));
+  }
+});
+phone.addEventListener("blur", () => {
+  if (phone.value.trim() === CONFIG.phoneCode) phone.value = "";
 });
 
 /* ---------- Панель записи на телефоне ---------- */
 const bar = $("#mobileBar");
-$("#barWhatsapp").href = `https://wa.me/${CONFIG.whatsapp}`;
+const ICONS = {
+  whatsapp: '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>',
+  instagram: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg>',
+  telegram: '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.5-1.4ZM9.2 13.4l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.3-1.6-4.8Z"/></svg>',
+};
+const barChat = $("#barChat");
+const barVia = CHANNELS[0];
+if (barVia) {
+  barChat.href = CHAT[barVia];
+  barChat.innerHTML = ICONS[barVia];
+  barChat.classList.add(barVia);
+  barChat.setAttribute("aria-label", { whatsapp: "Написать в WhatsApp", instagram: "Написать в Instagram", telegram: "Написать в Telegram" }[barVia]);
+} else {
+  barChat.remove();
+}
 const heroEl = $(".hero"), bookingEl = $("#booking"), footerEl = $("#contacts");
 const vis = new Map();
 const barIO = new IntersectionObserver((entries) => {
