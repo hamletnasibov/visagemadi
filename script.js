@@ -341,13 +341,35 @@ const barIO = new IntersectionObserver((entries) => {
 (() => {
   const v = $("#heroVideo");
   if (!v) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    v.removeAttribute("autoplay"); v.pause();
-    return; // показываем только обложку
-  }
-  const play = () => v.play().catch(() => {});
-  // ставим на паузу, когда заставку прокрутили — экономим батарею
-  new IntersectionObserver(([e]) => (e.isIntersecting ? play() : v.pause()), { threshold: 0.05 })
-    .observe(v);
+  // некоторые браузеры (iPhone, Samsung, встроенные в Telegram/Instagram)
+  // запускают видео сами, только если «без звука» выставлено и из кода
+  v.muted = true; v.defaultMuted = true; v.playsInline = true;
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+
+  let visible = true;
+  const play = () => {
+    if (!visible || document.hidden) return;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+
+  // если телефон запретил автозапуск (режим энергосбережения на iPhone),
+  // запускаем видео при первом касании или прокрутке
+  const kick = () => {
+    play();
+    if (!v.paused) ["touchstart", "pointerdown", "scroll", "keydown"].forEach((ev) => removeEventListener(ev, kick));
+  };
+  ["touchstart", "pointerdown", "scroll", "keydown"].forEach((ev) => addEventListener(ev, kick, { passive: true }));
+
+  v.addEventListener("loadeddata", play);
+  v.addEventListener("canplay", play);
+
+  // пауза, когда заставку прокрутили или свернули вкладку — экономим батарею
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    visible ? play() : v.pause();
+  }, { threshold: 0.05 }).observe(v);
   document.addEventListener("visibilitychange", () => (document.hidden ? v.pause() : play()));
+
+  play();
 })();
