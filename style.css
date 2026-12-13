@@ -445,3 +445,93 @@ section { scroll-margin-top: 70px; }
   .swipe path { stroke-dashoffset: 0; }
   .sparkles { display: none; }
 }
+
+/* ============ Видео-заставка ============ */
+.hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: #3d2a28; }
+
+/* Компьютер: текст слева, видео в арке справа */
+@media (min-width: 761px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    text-align: left;
+    padding-left: clamp(1.5rem, 6vw, 6rem); padding-right: clamp(1.5rem, 6vw, 6rem);
+  }
+  .hero-title { font-size: clamp(4rem, 9vw, 9.5rem); }
+  .hero-sub { margin-left: 0; }
+  .hero-cta { justify-content: flex-start; }
+  .hero-media {
+    position: relative; z-index: 2; justify-self: center;
+    height: min(76vh, 700px); aspect-ratio: 9 / 16;
+    border-radius: 999px 999px 28px 28px;
+    box-shadow: 0 50px 90px -40px rgba(110, 60, 50, .55);
+  }
+  .hero-media video { border-radius: inherit; }
+  .hero-media.reveal { transform: translateY(40px) scale(.96); transition-delay: .4s; }
+  .hero-media.reveal.in { transform: none; }
+}
+
+/* круглый вращающийся значок */
+.spin-badge {
+  position: absolute; left: -54px; bottom: 60px;
+  width: 116px; height: 116px; border-radius: 50%;
+  background: var(--cream); display: grid; place-items: center;
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,.35);
+  transition: transform .4s var(--ease);
+}
+.spin-badge:hover { transform: scale(1.08); }
+.spin-badge svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); animation: spin 14s linear infinite; }
+.spin-badge text { font: 500 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; fill: var(--ink); }
+.spin-badge span { color: var(--rose); font-size: 1.4rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Телефон: видео на весь экран за текстом */
+@media (max-width: 760px) {
+  .hero { color: var(--cream); }
+  .hero-media { position: absolute; inset: 0; z-index: 0; }
+  .hero-media.reveal { opacity: 1; transform: none; }
+  .hero-media::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(43,34,32,.55) 0%, rgba(43,34,32,.15) 30%, rgba(43,34,32,.35) 55%, rgba(43,34,32,.8) 100%);
+  }
+  .spin-badge { display: none; }
+  .blobs { display: none; }
+  .hero { place-items: end center; padding-bottom: 5.5rem; }
+  .hero-inner { z-index: 2; }
+  .hero .eyebrow { color: var(--blush); }
+  .hero-title { text-shadow: 0 4px 30px rgba(0,0,0,.25); margin-bottom: 1.6rem; }
+  .hero-title em { color: var(--blush); }
+  .swipe path { stroke: var(--rose); opacity: .7; }
+  .hero-sub { color: rgba(251,246,242,.88); margin-bottom: 1.8rem; }
+  .hero .btn { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .hero .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(251,246,242,.7); }
+  .scroll-hint { border-color: var(--cream); bottom: 1.4rem; }
+  .scroll-hint span { background: var(--cream); }
+
+  /* шапка поверх видео — светлая, пока не начали листать */
+  .nav:not(.scrolled):not(.open) .logo { color: var(--cream); }
+  .nav:not(.scrolled):not(.open) .logo em { color: var(--blush); }
+  .nav:not(.scrolled):not(.open) .burger span { background: var(--cream); }
+  .nav:not(.scrolled):not(.open) .btn-small { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-badge svg { animation: none; }
+}
+
+/* Телефон: текст ниже и компактнее, чтобы было видно лицо */
+@media (max-width: 760px) {
+  .hero-media video { object-position: center 20%; }
+  .hero { padding-bottom: 2.2rem; min-height: 100svh; }
+  .hero .eyebrow { margin-bottom: .4rem; }
+  .hero-title { font-size: 16vw; margin: 0 0 1rem; }
+  .hero-sub { font-size: .95rem; margin-bottom: 1.3rem; }
+  .hero-sub br { display: none; }
+  .hero-cta .btn-ghost { display: none; }
+  .hero-cta .btn { width: 100%; max-width: 320px; }
+  .scroll-hint { display: none; }
+  .hero-media::after {
+    background: linear-gradient(180deg, rgba(43,34,32,.45) 0%, rgba(43,34,32,0) 22%, rgba(43,34,32,0) 48%, rgba(43,34,32,.6) 66%, rgba(43,34,32,.9) 100%);
+  }
+}

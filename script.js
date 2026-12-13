@@ -336,3 +336,18 @@ const barIO = new IntersectionObserver((entries) => {
   resize();
   requestAnimationFrame(frame);
 })();
+
+/* ---------- Видео-заставка ---------- */
+(() => {
+  const v = $("#heroVideo");
+  if (!v) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.removeAttribute("autoplay"); v.pause();
+    return; // показываем только обложку
+  }
+  const play = () => v.play().catch(() => {});
+  // ставим на паузу, когда заставку прокрутили — экономим батарею
+  new IntersectionObserver(([e]) => (e.isIntersecting ? play() : v.pause()), { threshold: 0.05 })
+    .observe(v);
+  document.addEventListener("visibilitychange", () => (document.hidden ? v.pause() : play()));
+})();
