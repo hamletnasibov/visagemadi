@@ -25,7 +25,8 @@
     "areaServed": { "@type": "City", "name": "Tbilisi" },
     "founder": { "@type": "Person", "name": "Madina", "jobTitle": "Makeup Artist & Hairstylist" },
     "currenciesAccepted": "GEL",
-    "sameAs": ["https://www.instagram.com/visagemadi/"]
+    "telephone": "+995591248844",
+    "sameAs": ["https://www.instagram.com/visagemadi/", "https://t.me/iasribi"]
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23c98b7b'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'>v</text></svg>" />
@@ -225,7 +226,7 @@
     </div>
     <ol class="steps">
       <li class="reveal"><span>01</span><h3>Выберите услугу</h3><p>Дату и удобное время — в форме ниже.</p></li>
-      <li class="reveal"><span>02</span><h3>Отправьте заявку</h3><p>Откроется чат со мной в Instagram — с готовым текстом заявки.</p></li>
+      <li class="reveal"><span>02</span><h3>Отправьте заявку</h3><p id="stepChat">Откроется чат со мной в WhatsApp, Instagram или Telegram — с готовым текстом заявки.</p></li>
       <li class="reveal"><span>03</span><h3>Я подтвержу</h3><p>Отвечу в течение пары часов и уточню детали образа.</p></li>
     </ol>
   </section>
@@ -276,8 +277,8 @@
         <p class="form-error" id="formError" role="alert"></p>
 
         <div class="send" id="sendButtons">
-          <button type="submit" class="btn" data-via="instagram">Отправить в Instagram</button>
-          <button type="submit" class="btn btn-ghost" data-via="whatsapp">Отправить в WhatsApp</button>
+          <button type="submit" class="btn" data-via="whatsapp">Отправить в WhatsApp</button>
+          <button type="submit" class="btn btn-ghost" data-via="instagram">Отправить в Instagram</button>
           <button type="submit" class="btn btn-ghost" data-via="telegram">Отправить в Telegram</button>
         </div>
         <p class="send-hint" id="sendHint"></p>
@@ -321,8 +322,8 @@
     <div class="footer-links reveal">
       <a id="linkInstagram" href="#" target="_blank" rel="noopener">Instagram</a>
       <a id="linkDirect" href="#" target="_blank" rel="noopener">Написать в Direct</a>
-      <a id="linkWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
-      <a id="linkTelegram" href="#" target="_blank" rel="noopener">Telegram</a>
+      <a id="linkWhatsapp" href="https://wa.me/995591248844" target="_blank" rel="noopener">WhatsApp +995 591 24 88 44</a>
+      <a id="linkTelegram" href="https://t.me/iasribi" target="_blank" rel="noopener">Telegram @iasribi</a>
     </div>
     <p class="footer-place reveal">📍 Тбилиси, Грузия · выезд к клиенту</p>
     <p class="footer-small">© <span id="year"></span> visagemadi · визажист и стилист · Тбилиси</p>
@@ -345,6 +346,6 @@
     <a href="#" class="btn btn-icon" id="barChat" target="_blank" rel="noopener" aria-label="Написать мне"></a>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

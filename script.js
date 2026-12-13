@@ -4,8 +4,8 @@
 const CONFIG = {
   // Пустая строка "" — кнопка этого мессенджера на сайте не показывается
   instagram: "visagemadi",        // username в Instagram без @ — запись через Direct
-  whatsapp: "",                   // номер только цифрами, без +, например "995555123456"
-  telegram: "",                   // username в Telegram без @
+  whatsapp: "995591248844",       // номер только цифрами, без + (+995 591 24 88 44)
+  telegram: "iasribi",            // username в Telegram без @
   phoneCode: "+995",              // код страны, подставляется в поле «Телефон»
   currency: "₾",
   // Время, которое можно выбрать в форме
@@ -42,6 +42,21 @@ setLink($("#linkInstagram"), CONFIG.instagram && `https://www.instagram.com/${CO
 setLink($("#linkDirect"), CHAT.instagram);
 setLink($("#linkWhatsapp"), CHAT.whatsapp);
 setLink($("#linkTelegram"), CHAT.telegram);
+
+// Номер и ник видны прямо в контактах
+const fmtPhone = (n) => n.startsWith("995") && n.length === 12
+  ? `+995 ${n.slice(3, 6)} ${n.slice(6, 8)} ${n.slice(8, 10)} ${n.slice(10)}`
+  : `+${n}`;
+if (CONFIG.whatsapp) $("#linkWhatsapp").textContent = `WhatsApp ${fmtPhone(CONFIG.whatsapp)}`;
+if (CONFIG.telegram) $("#linkTelegram").textContent = `Telegram @${CONFIG.telegram}`;
+
+// Шаг «Отправьте заявку» называет мессенджеры, которые есть на сайте
+const NAMES = { whatsapp: "WhatsApp", instagram: "Instagram", telegram: "Telegram" };
+if ($("#stepChat") && CHANNELS.length) {
+  const n = CHANNELS.map((c) => NAMES[c]);
+  const list = n.length > 1 ? `${n.slice(0, -1).join(", ")} или ${n[n.length - 1]}` : n[0];
+  $("#stepChat").textContent = `Откроется чат со мной в ${list} — с готовым текстом заявки.`;
+}
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- Анимация заголовка по буквам ---------- */
@@ -389,7 +404,7 @@ if (barVia) {
   barChat.href = CHAT[barVia];
   barChat.innerHTML = ICONS[barVia];
   barChat.classList.add(barVia);
-  barChat.setAttribute("aria-label", { whatsapp: "Написать в WhatsApp", instagram: "Написать в Instagram", telegram: "Написать в Telegram" }[barVia]);
+  barChat.setAttribute("aria-label", `Написать в ${NAMES[barVia]}`);
 } else {
   barChat.remove();
 }
