@@ -228,7 +228,7 @@ h3 { font-size: 1.6rem; }
 /* ---------- Обо мне ---------- */
 .about { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
 .about-photo { position: relative; }
-.about-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius); background: var(--cream-2); }
+.about-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% 30%; border-radius: 200px 200px var(--radius) var(--radius); background: var(--cream-2); }
 .badge {
   color: inherit;
   position: absolute; right: -1.2rem; bottom: 2.5rem;
@@ -402,7 +402,7 @@ section { scroll-margin-top: 70px; }
   .g-item { border-radius: 16px; }
   .g-item figcaption { left: .6rem; right: .6rem; bottom: .6rem; padding: .4rem .6rem; font-size: .72rem; border-radius: 10px; }
 
-  .about-img { aspect-ratio: 1 / 1; object-position: center 25%; }
+  .about-img { aspect-ratio: 1 / 1; object-position: 62% 22%; }
 
   .mobile-bar {
     display: flex; gap: .6rem;

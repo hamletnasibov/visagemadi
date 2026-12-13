@@ -116,7 +116,7 @@ if ($("#filters")) $("#filters").addEventListener("click", (e) => {
 
 /* ---------- Ссылки на Instagram по всему сайту ---------- */
 const igProfile = CONFIG.instagram ? `https://www.instagram.com/${CONFIG.instagram}/` : "";
-["#moreWorks", "#badgeInsta", "#instaOpen"].forEach((id) => { const el = $(id); if (el) setLink(el, igProfile); });
+["#moreWorks", "#instaOpen"].forEach((id) => { const el = $(id); if (el) setLink(el, igProfile); });
 if ($("#instaDirect")) setLink($("#instaDirect"), CHAT.instagram);
 if (!CONFIG.instagram && $("#insta")) $("#insta").hidden = true;
 
