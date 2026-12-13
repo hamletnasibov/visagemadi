@@ -15,8 +15,8 @@ const CONFIG = {
 };
 
 const SERVICES = [
-  { id: "day",     name: "Дневной макияж",     desc: "Свежая сияющая кожа, лёгкие акценты. Для работы, встреч, фото.", price: 100, time: "~1 ч" },
-  { id: "evening", name: "Вечерний макияж",    desc: "Выразительные глаза или губы, стойкость на всю ночь.",           price: 150, time: "~1,5 ч" },
+  { id: "day",     name: "Дневной · soft glam", desc: "Свежая сияющая кожа и мягкие акценты — для работы, встреч и фото.", price: 100, time: "~1 ч" },
+  { id: "evening", name: "Вечерний glam",      desc: "Выразительные глаза, румяна и сияние — стойкость на всю ночь.",           price: 150, time: "~1,5 ч" },
   { id: "wedding", name: "Свадебный образ",    desc: "Макияж + укладка, пробный образ заранее, выезд в день свадьбы.", price: 400, time: "~3 ч" },
   { id: "hair",    name: "Укладка / прическа", desc: "Волны, пучки, собранные и голливудские укладки.",                price: 100, time: "~1 ч" },
   { id: "combo",   name: "Макияж + укладка",   desc: "Полный образ на любое событие — экономнее, чем по отдельности.", price: 220, time: "~2,5 ч" },
@@ -93,11 +93,85 @@ $("#filters").addEventListener("click", (e) => {
   $$(".chip").forEach((c) => c.classList.toggle("active", c === btn));
   const f = btn.dataset.filter;
   $$(".g-item").forEach((item) => {
-    const show = f === "all" || item.dataset.cat === f;
+    const show = f === "all" || item.dataset.cat.split(" ").includes(f);
     item.classList.toggle("hide", !show);
     if (show) item.classList.add("in");
   });
 });
+
+/* ---------- Ссылки на Instagram по всему сайту ---------- */
+const igProfile = CONFIG.instagram ? `https://www.instagram.com/${CONFIG.instagram}/` : "";
+["#moreWorks", "#badgeInsta", "#instaOpen"].forEach((id) => { const el = $(id); if (el) setLink(el, igProfile); });
+if ($("#instaDirect")) setLink($("#instaDirect"), CHAT.instagram);
+if (!CONFIG.instagram && $("#insta")) $("#insta").hidden = true;
+
+/* ---------- Просмотр фото на весь экран ---------- */
+(() => {
+  const lb = $("#lightbox"), img = $("#lbImg"), cap = $("#lbCap"), count = $("#lbCount");
+  let list = [], idx = 0, lastFocus = null;
+
+  const show = (i) => {
+    idx = (i + list.length) % list.length;
+    const fig = list[idx];
+    img.classList.add("swap");
+    const next = new Image();
+    next.onload = next.onerror = () => {
+      img.src = next.src;
+      img.alt = $("img", fig).alt;
+      img.classList.remove("swap");
+    };
+    next.src = fig.dataset.full;
+    cap.textContent = $("figcaption", fig).textContent;
+    count.textContent = `${idx + 1} / ${list.length}`;
+    // заранее подгружаем соседние фото
+    [idx + 1, idx - 1].forEach((k) => { const f = list[(k + list.length) % list.length]; if (f) new Image().src = f.dataset.full; });
+  };
+  const open = (fig) => {
+    list = $$(".g-item").filter((g) => !g.classList.contains("hide"));
+    lastFocus = document.activeElement;
+    show(list.indexOf(fig));
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("lb-open");
+    $("#lbClose").focus({ preventScroll: true });
+  };
+  const close = () => {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    document.body.classList.remove("lb-open");
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+
+  $("#gallery").addEventListener("click", (e) => {
+    const fig = e.target.closest(".g-item");
+    if (fig) open(fig);
+  });
+  $("#lbClose").addEventListener("click", close);
+  $("#lbPrev").addEventListener("click", () => show(idx - 1));
+  $("#lbNext").addEventListener("click", () => show(idx + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") show(idx + 1);
+    else if (e.key === "ArrowLeft") show(idx - 1);
+  });
+  // листание пальцем
+  let x0 = null;
+  lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
+
+/* ---------- Новогодний баннер: прячется после указанной даты ---------- */
+const promo = $("#promo");
+if (promo && new Date() > new Date(promo.dataset.until + "T23:59:59")) promo.hidden = true;
 
 /* ---------- Форма записи ---------- */
 const form = $("#bookingForm");
@@ -156,6 +230,12 @@ slotsBox.addEventListener("click", (e) => {
 });
 
 dateInput.addEventListener("change", () => { renderSlots(); updateSummary(); });
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("[data-date]");
+  if (!link) return;
+  const d = link.dataset.date;
+  if (d >= dateInput.min && d <= dateInput.max) { dateInput.value = d; renderSlots(); updateSummary(); }
+});
 serviceSel.addEventListener("change", updateSummary);
 form.addEventListener("input", (e) => e.target.classList.remove("invalid"));
 

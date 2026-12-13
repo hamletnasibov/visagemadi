@@ -8,6 +8,10 @@
   <meta property="og:title" content="visagemadi — визажист и стилист в Тбилиси" />
   <meta property="og:description" content="Макияж и укладки с выездом по Тбилиси. Запишитесь онлайн за минуту." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hamletnasibov.github.io/visagemadi/images/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:locale" content="ru_RU" />
   <script type="application/ld+json">
   {
@@ -16,7 +20,7 @@
     "name": "visagemadi",
     "description": "Визажист и стилист по волосам Мадина: макияж и укладки с выездом по Тбилиси.",
     "url": "https://hamletnasibov.github.io/visagemadi/",
-    "image": "https://hamletnasibov.github.io/visagemadi/video/hero-poster.jpg",
+    "image": "https://hamletnasibov.github.io/visagemadi/images/og.jpg",
     "address": { "@type": "PostalAddress", "addressLocality": "Tbilisi", "addressCountry": "GE" },
     "areaServed": { "@type": "City", "name": "Tbilisi" },
     "founder": { "@type": "Person", "name": "Madina", "jobTitle": "Makeup Artist & Hairstylist" },
@@ -28,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="video/hero-poster.jpg?v=5" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="preload" as="image" href="video/hero-poster.jpg?v=6" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
@@ -70,7 +74,7 @@
 
     <!-- Видео-заставка: процесс макияжа -->
     <div class="hero-media reveal">
-      <video id="heroVideo" poster="video/hero-poster.jpg?v=5"
+      <video id="heroVideo" poster="video/hero-poster.jpg?v=6"
              autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback
              preload="auto" aria-label="Процесс макияжа"></video>
       <a href="#booking" class="spin-badge" aria-label="Записаться онлайн">
@@ -85,11 +89,23 @@
     <a href="#services" class="scroll-hint" aria-label="Листать вниз"><span></span></a>
   </section>
 
+  <!-- ===== Новогодняя запись (сам скрывается после 31 декабря) ===== -->
+  <section class="promo" id="promo" data-until="2026-12-31">
+    <div class="promo-inner">
+      <span class="promo-icon" aria-hidden="true">✦</span>
+      <div>
+        <p class="promo-title">31 декабря — открыта запись на новогодний макияж</p>
+        <p class="promo-text">Мест немного — соберу образ к празднику у вас дома, в отеле или на площадке.</p>
+      </div>
+      <a href="#booking" class="btn btn-small" data-date="2026-12-31">Записаться на 31.12</a>
+    </div>
+  </section>
+
   <!-- ===== Бегущая строка ===== -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>свадебный макияж</span><i>✦</i><span>вечерний образ</span><i>✦</i><span>укладки и прически</span><i>✦</i><span>дневной nude</span><i>✦</i><span>фотосессии</span><i>✦</i><span>обучение «сам себе визажист»</span><i>✦</i>
-      <span>свадебный макияж</span><i>✦</i><span>вечерний образ</span><i>✦</i><span>укладки и прически</span><i>✦</i><span>дневной nude</span><i>✦</i><span>фотосессии</span><i>✦</i><span>обучение «сам себе визажист»</span><i>✦</i>
+      <span>soft glam</span><i>✦</i><span>вечерний glam</span><i>✦</i><span>гладкие пучки и локоны</span><i>✦</i><span>новогодний образ</span><i>✦</i><span>фотосессии</span><i>✦</i><span>выезд по Тбилиси</span><i>✦</i>
+      <span>soft glam</span><i>✦</i><span>вечерний glam</span><i>✦</i><span>гладкие пучки и локоны</span><i>✦</i><span>новогодний образ</span><i>✦</i><span>фотосессии</span><i>✦</i><span>выезд по Тбилиси</span><i>✦</i>
     </div>
   </div>
 
@@ -114,35 +130,83 @@
 
     <div class="filters reveal" id="filters">
       <button class="chip active" data-filter="all">Все</button>
-      <button class="chip" data-filter="wedding">Свадебные</button>
       <button class="chip" data-filter="evening">Вечерние</button>
       <button class="chip" data-filter="day">Дневные</button>
+      <button class="chip" data-filter="photo">Фотосессии</button>
       <button class="chip" data-filter="hair">Укладки</button>
     </div>
 
-    <!-- Чтобы поставить свои фото: положите файл в папку images/ и
-         замените <div class="ph ..."> на <img src="images/имя.jpg" alt="..."> -->
+    <!-- Фото из Instagram @visagemadi. Нажатие открывает фото на весь экран -->
     <div class="gallery" id="gallery">
-      <figure class="g-item tall reveal" data-cat="wedding"><div class="ph ph1"></div><figcaption>Свадебный · нежный нюд</figcaption></figure>
-      <figure class="g-item reveal" data-cat="evening"><div class="ph ph2"></div><figcaption>Вечерний · smoky</figcaption></figure>
-      <figure class="g-item reveal" data-cat="hair"><div class="ph ph3"></div><figcaption>Голливудская волна</figcaption></figure>
-      <figure class="g-item reveal" data-cat="day"><div class="ph ph4"></div><figcaption>Дневной · сияющая кожа</figcaption></figure>
-      <figure class="g-item tall reveal" data-cat="evening"><div class="ph ph5"></div><figcaption>Вечерний · стрелки</figcaption></figure>
-      <figure class="g-item reveal" data-cat="wedding"><div class="ph ph6"></div><figcaption>Свадебный · пучок</figcaption></figure>
-      <figure class="g-item reveal" data-cat="hair"><div class="ph ph7"></div><figcaption>Собранная укладка</figcaption></figure>
-      <figure class="g-item reveal" data-cat="day"><div class="ph ph8"></div><figcaption>Лёгкий образ для фото</figcaption></figure>
+      <figure class="g-item reveal" data-cat="evening hair" data-full="images/works/glam-bun-1200.webp">
+        <img src="images/works/glam-bun-600.webp" srcset="images/works/glam-bun-600.webp 600w, images/works/glam-bun-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1600" loading="lazy" decoding="async" alt="Вечерний glam-макияж с сияющей кожей и гладким пучком" />
+        <figcaption>Вечерний glam · гладкий пучок</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="evening" data-full="images/works/red-lips-1200.webp">
+        <img src="images/works/red-lips-600.webp" srcset="images/works/red-lips-600.webp 600w, images/works/red-lips-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1166" loading="lazy" decoding="async" alt="Макияж с красной помадой и мягкими локонами" />
+        <figcaption>Красные губы · новогодний образ</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="photo" data-full="images/works/editorial-portrait-1200.webp">
+        <img src="images/works/editorial-portrait-600.webp" srcset="images/works/editorial-portrait-600.webp 600w, images/works/editorial-portrait-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Студийный портрет: дымчатые глаза и гладкая укладка" />
+        <figcaption>Фотосессия · дымчатый взгляд</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="day" data-full="images/works/soft-glam-1200.webp">
+        <img src="images/works/soft-glam-600.webp" srcset="images/works/soft-glam-600.webp 600w, images/works/soft-glam-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Дневной soft glam макияж на длинных волосах" />
+        <figcaption>Дневной · soft glam</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="evening" data-full="images/works/glam-closeup-1200.webp">
+        <img src="images/works/glam-closeup-600.webp" srcset="images/works/glam-closeup-600.webp 600w, images/works/glam-closeup-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1600" loading="lazy" decoding="async" alt="Крупный план: румяна, сияющая кожа и розовые тени" />
+        <figcaption>Glam · румяна и сияние</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="hair day" data-full="images/works/waves-1200.webp">
+        <img src="images/works/waves-600.webp" srcset="images/works/waves-600.webp 600w, images/works/waves-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1166" loading="lazy" decoding="async" alt="Объёмные локоны и нежный макияж" />
+        <figcaption>Укладка · объёмные локоны</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="photo hair" data-full="images/works/editorial-bun-1200.webp">
+        <img src="images/works/editorial-bun-600.webp" srcset="images/works/editorial-bun-600.webp 600w, images/works/editorial-bun-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Студийная съёмка: гладкий пучок и графичные глаза" />
+        <figcaption>Фотосессия · гладкий пучок</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="evening" data-full="images/works/burgundy-smoky-1200.webp">
+        <img src="images/works/burgundy-smoky-600.webp" srcset="images/works/burgundy-smoky-600.webp 600w, images/works/burgundy-smoky-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Бордовый light smoky и румяна" />
+        <figcaption>Burgundy light smoky</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="evening" data-full="images/works/glam-dark-1200.webp">
+        <img src="images/works/glam-dark-600.webp" srcset="images/works/glam-dark-600.webp 600w, images/works/glam-dark-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1166" loading="lazy" decoding="async" alt="Glam-макияж с сияющим тоном на тёмных волосах" />
+        <figcaption>Glam · сияющий тон</figcaption>
+      </figure>
+      <figure class="g-item reveal" data-cat="photo hair" data-full="images/works/editorial-profile-1200.webp">
+        <img src="images/works/editorial-profile-600.webp" srcset="images/works/editorial-profile-600.webp 600w, images/works/editorial-profile-1200.webp 1200w"
+             sizes="(max-width: 960px) 50vw, 400px" width="1200" height="1500" loading="lazy" decoding="async" alt="Студийная съёмка в профиль: собранный пучок" />
+        <figcaption>Фотосессия · пучок в профиль</figcaption>
+      </figure>
     </div>
+    <p class="gallery-more reveal"><a class="btn btn-ghost" id="moreWorks" href="https://www.instagram.com/visagemadi/" target="_blank" rel="noopener">Больше работ в Instagram</a></p>
   </section>
 
   <!-- ===== Обо мне ===== -->
   <section class="section about" id="about">
     <div class="about-photo reveal">
-      <div class="ph ph-portrait"></div>
-      <div class="badge"><strong>5+</strong><span>лет<br />опыта</span></div>
+      <img class="about-img" src="images/about/at-work-600.webp"
+           srcset="images/about/at-work-600.webp 600w, images/about/at-work-1100.webp 1100w"
+           sizes="(max-width: 960px) 90vw, 480px" width="1100" height="1375" loading="lazy" decoding="async"
+           alt="Процесс макияжа: румяна наносятся кистью" />
+      <a class="badge" id="badgeInsta" href="https://www.instagram.com/visagemadi/" target="_blank" rel="noopener"><strong>2K</strong><span>подписчиков<br />в Instagram</span></a>
     </div>
     <div class="about-text reveal">
       <p class="eyebrow">обо мне</p>
-      <h2>Привет, я Мадина</h2>
+      <div class="hello">
+        <img class="avatar" src="images/about/madina.webp" width="150" height="150" alt="Мадина — визажист и стилист" />
+        <h2>Привет, я Мадина</h2>
+      </div>
       <p>Я визажист и стилист по волосам в Тбилиси. Люблю естественную красоту: подчёркиваю черты, а не прячу их. Макияж держится весь день и красиво выглядит и вживую, и на фото.</p>
       <ul class="ticks">
         <li>Профессиональная косметика, стерильные кисти</li>
@@ -221,6 +285,22 @@
     </div>
   </section>
 
+  <!-- ===== Instagram ===== -->
+  <section class="section insta" id="insta">
+    <div class="insta-card reveal">
+      <img class="avatar" src="images/about/madina.webp" width="150" height="150" alt="" />
+      <div>
+        <p class="eyebrow">instagram</p>
+        <h2>@visagemadi</h2>
+        <p>Новые работы, видео процесса и свободные даты — в моём Instagram. Там уже около 2 000 подписчиков.</p>
+      </div>
+      <div class="insta-actions">
+        <a class="btn" id="instaOpen" href="https://www.instagram.com/visagemadi/" target="_blank" rel="noopener">Открыть Instagram</a>
+        <a class="btn btn-ghost" id="instaDirect" href="https://ig.me/m/visagemadi" target="_blank" rel="noopener">Написать в Direct</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== FAQ ===== -->
   <section class="section" id="faq">
     <div class="section-head reveal">
@@ -248,12 +328,23 @@
     <p class="footer-small">© <span id="year"></span> visagemadi · визажист и стилист · Тбилиси</p>
   </footer>
 
+  <!-- Просмотр фото на весь экран -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="" />
+      <figcaption><span id="lbCap"></span><span class="lb-count" id="lbCount"></span></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Следующее фото">›</button>
+  </div>
+
   <!-- Панель записи внизу экрана (только на телефоне) -->
   <div class="mobile-bar" id="mobileBar">
     <a href="#booking" class="btn">Записаться</a>
     <a href="#" class="btn btn-icon" id="barChat" target="_blank" rel="noopener" aria-label="Написать мне"></a>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
